@@ -1,12 +1,17 @@
 from dotenv import load_dotenv
 from openai import OpenAI
-from .models import Query
+from .schema import Query, UserCreate
 from functools import lru_cache
-from fastapi import Depends
+from fastapi import Depends, HTTPException
+from sqlalchemy.orm import Session
+from sqlalchemy.exc import IntegrityError
+from .models import User
 
 
 load_dotenv()
 
+
+# AI services 
 class AIService:
     def __init__(self, client: OpenAI):
         self.client = client
@@ -26,3 +31,22 @@ def get_openai_client() -> OpenAI:
 
 def get_ai_service(client: OpenAI = Depends(get_openai_client)) -> AIService:
     return AIService(client)
+
+# user services
+def add_user_db(user_data: UserCreate, db: Session):
+    name = user_data.name
+    email = user_data.email
+
+    user = User(name=name, email=email)
+    try:
+        db.add(user)
+        db.commit()
+        db.refresh(user)
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(status_code=409, detail="Email already in the system")
+    except Exception:
+        db.rollback()
+        raise
+    
+    return user
