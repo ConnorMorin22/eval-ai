@@ -6,3 +6,11 @@ python-dotenv==1.2.4
 SQLAlchemy==2.1.9
 psycopg==3.3.9
 psycopg-binary==3.3.9
+alembic==1.20.1
+
+# Pins
+# OpenTelemetry 1.46.0 made get_logger() args keyword-only; FastAPI 0.165 passes them
+# positionally, so every request 500s. Remove once a FastAPI release supports 1.46+.
+opentelemetry-api==1.45.3
+opentelemetry-sdk==1.45.3
+opentelemetry-exporter-otlp-proto-http==1.45.3

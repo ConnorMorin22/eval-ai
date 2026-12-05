@@ -8,6 +8,8 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    volumes:
+      - ./backend/alembic:/code/alembic
   db:
     image: postgres:19
     restart: always
