@@ -20,7 +20,7 @@ function App() {
     setError(null);
 
     try {
-      const res = await fetch(`${API_URL}/api`, {
+      const res = await fetch(`${API_URL}api`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ user_id: USER_ID, query }),
