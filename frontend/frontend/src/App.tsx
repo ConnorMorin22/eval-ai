@@ -1,6 +1,13 @@
 import { useState } from "react";
 import "./App.css";
 
+// Backend base URL, baked in at build time. Empty locally, so requests go to
+// "/api" and the Vite dev proxy forwards them to localhost:8000.
+const API_URL = import.meta.env.VITE_API_URL ?? "";
+
+// TODO: replace with the logged-in user's ID once auth exists.
+const USER_ID = 1;
+
 function App() {
   const [query, setQuery] = useState("");
   const [answer, setAnswer] = useState("");
@@ -13,10 +20,10 @@ function App() {
     setError(null);
 
     try {
-      const res = await fetch("/api", {
+      const res = await fetch(`${API_URL}/api`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ query }),
+        body: JSON.stringify({ user_id: USER_ID, query }),
       });
 
       if (!res.ok) throw new Error(`Server responded ${res.status}`);
