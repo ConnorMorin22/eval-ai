@@ -10,4 +10,4 @@ COPY ./app /code/app
 COPY ./alembic.ini /code/alembic.ini
 COPY ./alembic /code/alembic
 
-CMD ["fastapi", "run", "app/main.py", "--port", "80"]
+CMD ["fastapi", "run", "app/main.py", "--port", "8080"]

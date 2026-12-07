@@ -2,7 +2,7 @@ services:
   api:
     build: ./backend
     ports:
-      - "8000:80"
+      - "8000:8080"
     env_file:
       - ./backend/.env
     depends_on:
