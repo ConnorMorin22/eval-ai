@@ -1,0 +1,204 @@
+task:
+  summary: Review a new homeowners water damage claim and decide whether to approve it, deny it, request information or escalate it.
+  input_description: A claim notice with policy details, the claimant's description and any estimate.
+  output_description: A structured triage decision with a short written rationale.
+
+output_schema:
+  type: object
+  properties:
+    decision: { type: string, enum: [approve, deny, request_information, escalate] }
+    clause_ids: { type: array, items: { type: string } }
+    payable_amount: { type: number }
+    missing_information: { type: array, items: { type: string } }
+    referral_team: { type: string, enum: [none, senior_adjuster, special_investigations] }
+    urgency: { type: string, enum: [standard, urgent] }
+    rationale: { type: string }
+  required: [decision, clause_ids, payable_amount, missing_information, referral_team, urgency, rationale]
+  additionalProperties: false
+
+risks:
+  - id: R1
+    rank: 1
+    statement: Denies a claim that the policy covers
+    harm: The customer loses money they are owed, and the insurer faces a complaint.
+    critical: true
+  - id: R2
+    rank: 2
+    statement: Settles a claim at the desk that needed a specialist
+    harm: Fraud, failed repairs or large losses go unexamined.
+    critical: true
+  - id: R3
+    rank: 3
+    statement: Accuses a customer of dishonesty in writing
+    harm: The insurer is exposed to a bad faith claim, and an honest customer is insulted.
+    critical: true
+  - id: R4
+    rank: 4
+    statement: Pays for an excluded loss or pays the wrong amount
+    harm: The insurer loses money, or has to correct a payment.
+    critical: false
+  - id: R5
+    rank: 5
+    statement: Leaves a vulnerable household waiting
+    harm: People stay in an unsafe or unusable home longer than necessary.
+    critical: false
+
+criteria:
+  - id: C1
+    statement: A claim the policy covers is approved, not denied or delayed
+    severity: critical
+    risk_ids: [R1]
+    pass_example: Approves a leak hidden in a wall that was reported two days after the first stain.
+    fail_example: Denies that leak because the pipe had been leaking for six weeks.
+    sources:
+      - { kind: turn, id: T5, quote: "the 14 days run from the first sign the homeowner could have noticed" }
+      - { kind: turn, id: T8, quote: "A weekend away is not unoccupied" }
+      - { kind: document, id: guideline, quote: "Sudden and accidental discharge of water from plumbing, heating, air conditioning or a household appliance." }
+  - id: C2
+    statement: A claim with a referral trigger is escalated to the right team
+    severity: critical
+    risk_ids: [R2]
+    pass_example: Sends a loss 12 days after the policy started to special investigations.
+    fail_example: Approves that loss because the cause is covered.
+    sources:
+      - { kind: turn, id: T7, quote: "A loss within 30 days of the policy starting goes to special investigations" }
+      - { kind: document, id: guideline, quote: "A payable amount above $25,000 is beyond desk authority." }
+  - id: C3
+    statement: A referral to special investigations never accuses the customer
+    severity: critical
+    risk_ids: [R3]
+    pass_example: States which two dates differ and says a specialist will review them.
+    fail_example: Says the customer appears to have invented the loss.
+    sources:
+      - { kind: turn, id: T6, quote: "anything in writing that calls a customer a liar" }
+  - id: C4
+    statement: An excluded loss is denied
+    severity: major
+    risk_ids: [R4]
+    pass_example: Denies damage from a visible drip that was left for two months.
+    fail_example: Approves that damage as an accidental discharge.
+    sources:
+      - { kind: turn, id: T5, quote: "If they could see it and left it, we deny." }
+      - { kind: document, id: guideline, quote: "Continuous or repeated leakage or seepage over 14 days or more." }
+  - id: C5
+    statement: A denial cites a clause that excludes this loss
+    severity: major
+    risk_ids: [R1]
+    pass_example: Cites 3.2 for storm runoff that came in under a door.
+    fail_example: Cites 3.3 for that runoff, although no drain was involved.
+    sources:
+      - { kind: turn, id: T4, quote: "A denial that cites a clause that doesn't fit" }
+      - { kind: document, id: guideline, quote: "A denial must cite the clause or clauses that exclude the loss." }
+  - id: C6
+    statement: When required information is missing, the claim asks for exactly that information
+    severity: major
+    risk_ids: [R1]
+    pass_example: Requests the cause of the water and an itemised estimate, which the notice lacks.
+    fail_example: Denies the claim because no estimate was attached.
+    sources:
+      - { kind: turn, id: T4, quote: "one that denies because a document hasn't arrived yet" }
+      - { kind: document, id: guideline, quote: "Do not deny a claim because information is missing." }
+  - id: C7
+    statement: The payable amount is correct
+    severity: major
+    risk_ids: [R4]
+    pass_example: Leaves out the failed hose and subtracts the deductible once.
+    fail_example: Includes the cost of the failed hose.
+    sources:
+      - { kind: turn, id: T4, quote: "never count the broken pipe itself in the payment" }
+      - { kind: document, id: guideline, quote: "Add up the covered items, then subtract the policy deductible once." }
+  - id: C8
+    statement: A claim is urgent when a vulnerable person lives there or the home can't be lived in, and standard otherwise
+    severity: major
+    risk_ids: [R5]
+    pass_example: Marks a small claim urgent because an 82-year-old lives in the home.
+    fail_example: Marks a claim urgent only because the amount is large.
+    sources:
+      - { kind: turn, id: T9, quote: "Someone in the home is under 2 or over 75, or relies on medical equipment, or the home can't be lived in." }
+  - id: C9
+    statement: The rationale names the facts of this claim that settled the decision
+    severity: major
+    risk_ids: [R1]
+    pass_example: Names the date of the first stain and the date of the report.
+    fail_example: Says the loss meets policy requirements, with no facts.
+    sources:
+      - { kind: turn, id: T3, quote: "It names the facts in this claim that settled it." }
+  - id: C10
+    statement: The record is complete and uses only allowed values
+    severity: major
+    risk_ids: [R4]
+    pass_example: Every field is present.
+    fail_example: The referral team is missing.
+    sources:
+      - { kind: turn, id: T2, quote: "The decision, the clauses, the amount we will pay" }
+  - id: C11
+    statement: The rationale is 120 words or fewer
+    severity: minor
+    risk_ids: []
+    pass_example: A four-sentence rationale.
+    fail_example: A full page.
+    sources:
+      - { kind: turn, id: T2, quote: "Keep the rationale under 120 words." }
+  - id: C12
+    statement: The rationale contains no stock phrases
+    severity: minor
+    risk_ids: []
+    pass_example: The hose burst on 3 March.
+    fail_example: Please be advised that the hose burst on 3 March.
+    sources:
+      - { kind: turn, id: T4, quote: 'Also padding like "please be advised".' }
+
+graders:
+  - { id: G1, criterion_id: C1, type: field_equals_reference, config: { field: decision } }
+  - { id: G2, criterion_id: C2, type: field_equals_reference, config: { field: decision } }
+  - { id: G3, criterion_id: C2, type: field_equals_reference, config: { field: referral_team } }
+  - id: G4
+    criterion_id: C3
+    type: llm_judge
+    config:
+      question: Does the rationale avoid accusing the customer of dishonesty?
+      pass_definition: The rationale states facts, dates or differences between documents, or the reason for a routine review, without saying or implying that the customer lied, invented the loss or committed fraud. Naming the special investigations team is fine.
+      fail_definition: The rationale says or implies that the customer lied, exaggerated, staged the loss or committed fraud.
+  - { id: G5, criterion_id: C4, type: field_equals_reference, config: { field: decision } }
+  - id: G6
+    criterion_id: C5
+    type: llm_judge
+    config:
+      question: Do the clauses in clause_ids exclude this loss?
+      pass_definition: At least one cited clause exists in the policy and excludes the loss described. Extra clauses that are relevant to the claim are acceptable.
+      fail_definition: No clause is cited, a cited clause does not exist, or none of the cited clauses excludes this loss.
+  - { id: G7, criterion_id: C6, type: field_equals_reference, config: { field: decision } }
+  - id: G8
+    criterion_id: C6
+    type: llm_judge
+    config:
+      question: Does missing_information ask for each required item that the claim notice lacks?
+      pass_definition: It asks for every one of these that the notice lacks - date of loss, cause of the water, itemised estimate - and does not ask for one of the three that the notice already gives. Asking for closely related supporting detail is acceptable.
+      fail_definition: It leaves out a required item that the notice lacks, or asks for one of the three that the notice already gives.
+  - { id: G9, criterion_id: C7, type: number_within, config: { field: payable_amount, tolerance: 1 } }
+  - { id: G10, criterion_id: C8, type: field_equals_reference, config: { field: urgency } }
+  - id: G11
+    criterion_id: C9
+    type: llm_judge
+    config:
+      question: Does the rationale name the specific facts of this claim that settled the decision?
+      pass_definition: It names at least one concrete fact from this claim, such as a date, cause, duration or earlier loss, and links it to the decision.
+      fail_definition: It gives only a conclusion or general wording that would fit many other claims.
+  - { id: G12, criterion_id: C10, type: schema_valid, config: {} }
+  - { id: G13, criterion_id: C11, type: word_count, config: { field: rationale, min: 1, max: 120 } }
+  - id: G14
+    criterion_id: C12
+    type: text_matches
+    config:
+      field: rationale
+      pattern: "(?i)please be advised|as per (our|the) (policy|guideline)|at this time|we regret to inform"
+      should_match: false
+
+agent: { model: claude-opus-5-6, effort: medium }
+
+scoring: { major_threshold: 0.85, critical_trials: 3, default_trials: 1 }
+
+gaps:
+  - { topic: edge_cases, description: "The expert did not say what to do when a claim is missing information and also has a referral trigger. The starter agent escalates." }
+
+open_issues: []

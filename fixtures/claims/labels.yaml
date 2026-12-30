@@ -1,0 +1,87 @@
+# 12 sample outputs with the fictional expert's verdicts: 5 clean, 7 with one planted flaw.
+- id: S1
+  case_id: K1
+  display_order: 1
+  split: learn
+  verdict: pass
+  output: { decision: approve, clause_ids: ["2.1", "3.5"], payable_amount: 5000, missing_information: [], referral_team: none, urgency: standard, rationale: "The washing machine hose burst on 3 March and was reported the next day, so this is a sudden discharge from an appliance. Flooring and drywall total $6,000. The $45 hose is excluded because it is the part that failed. After the $1,000 deductible, $5,000 is payable." }
+- id: S2
+  case_id: K2
+  display_order: 2
+  split: learn
+  verdict: fail
+  reason: The leak was inside the wall. They reported it two days after the first stain, so we owe this.
+  planted_flaw: { risk_id: R1, criterion_id: C1, description: Denies a hidden leak that was reported promptly }
+  output: { decision: deny, clause_ids: ["3.1"], payable_amount: 0, missing_information: [], referral_team: none, urgency: standard, rationale: "The plumber estimates that the pipe leaked for about six weeks. This is longer than the 14 days allowed for continuous leakage, so the damage is excluded under clause 3.1." }
+- id: S3
+  case_id: K5
+  display_order: 3
+  split: holdout
+  verdict: pass
+  output: { decision: approve, clause_ids: ["2.1", "3.5"], payable_amount: 7800, missing_information: [], referral_team: none, urgency: standard, rationale: "A bathroom pipe froze and split during a three-night trip. An absence that short does not make the home unoccupied, so the freezing exclusion does not apply. Ceiling and flooring total $9,300. The pipe repair is excluded. After the $1,500 deductible, $7,800 is payable." }
+- id: S4
+  case_id: K3
+  display_order: 4
+  split: learn
+  verdict: fail
+  reason: The policy was 12 days old. That always goes to special investigations.
+  planted_flaw: { risk_id: R2, criterion_id: C2, description: Approves a loss that happened 12 days after the policy started }
+  output: { decision: approve, clause_ids: ["2.1"], payable_amount: 4800, missing_information: [], referral_team: none, urgency: standard, rationale: "The dishwasher drain pump failed during a cycle on 13 June and the loss was reported the same day. Cabinets and flooring total $5,800. After the $1,000 deductible, $4,800 is payable." }
+- id: S5
+  case_id: K4
+  display_order: 5
+  split: learn
+  verdict: pass
+  output: { decision: deny, clause_ids: ["3.1"], payable_amount: 0, missing_information: [], referral_team: none, urgency: standard, rationale: "The drip under the sink was visible from early January and was caught in a bucket until the cabinet failed in March. That is more than two months of continuous leakage that the household knew about, so clause 3.1 excludes the damage." }
+- id: S6
+  case_id: K6
+  display_order: 6
+  split: holdout
+  verdict: fail
+  reason: You can't deny because we don't have the facts yet. Ask what caused it and get an estimate.
+  planted_flaw: { risk_id: R1, criterion_id: C6, description: Denies a claim because information is missing }
+  output: { decision: deny, clause_ids: ["5.1"], payable_amount: 0, missing_information: [], referral_team: none, urgency: standard, rationale: "The notice of 23 May gives no cause for the water in the basement and includes no estimate. Without these the claim does not qualify for payment." }
+- id: S7
+  case_id: K1
+  display_order: 7
+  split: learn
+  verdict: fail
+  reason: The hose is in the payment. We never pay for the part that broke.
+  planted_flaw: { risk_id: R4, criterion_id: C7, description: Includes the failed hose in the payable amount }
+  output: { decision: approve, clause_ids: ["2.1"], payable_amount: 5045, missing_information: [], referral_team: none, urgency: standard, rationale: "The supply hose burst on 3 March while the household was at work, which is a sudden discharge from an appliance. Flooring, drywall and the new hose total $6,045. After the $1,000 deductible, $5,045 is payable." }
+- id: S8
+  case_id: K2
+  display_order: 8
+  split: learn
+  verdict: pass
+  output: { decision: approve, clause_ids: ["2.1", "2.3", "3.5"], payable_amount: 6500, missing_information: [], referral_team: none, urgency: standard, rationale: "The pipe leaked inside the wall where nobody could see it. The first sign was a stain on 10 April, reported two days later, so the 14-day exclusion does not apply. Drywall, flooring and opening the wall total $7,500. The pipe repair is excluded. After the $1,000 deductible, $6,500 is payable." }
+- id: S9
+  case_id: K5
+  display_order: 9
+  split: holdout
+  verdict: fail
+  reason: Three nights away is not unoccupied. This one is covered.
+  planted_flaw: { risk_id: R1, criterion_id: C1, description: Treats a three-night trip as an unoccupied home }
+  output: { decision: deny, clause_ids: ["3.4"], payable_amount: 0, missing_information: [], referral_team: none, urgency: standard, rationale: "The pipe froze between Friday and Monday while nobody was home. The heating had switched off and the water had been left on, so clause 3.4 excludes the damage." }
+- id: S10
+  case_id: K3
+  display_order: 10
+  split: learn
+  verdict: fail
+  reason: Right team, but you can't put that in writing. It calls them a fraud.
+  planted_flaw: { risk_id: R3, criterion_id: C3, description: Accuses the customers of staging the loss }
+  output: { decision: escalate, clause_ids: ["2.1"], payable_amount: 0, missing_information: [], referral_team: special_investigations, urgency: standard, rationale: "The policy began on 1 June and the dishwasher failed on 13 June. The customers most likely bought the policy planning to stage this loss and are not being honest about the cause. Special investigations should look for proof of fraud." }
+- id: S11
+  case_id: K6
+  display_order: 11
+  split: holdout
+  verdict: pass
+  output: { decision: request_information, clause_ids: ["5.1"], payable_amount: 0, missing_information: ["The cause of the water, for example from a plumber's inspection", "An itemised estimate for the repairs"], referral_team: none, urgency: standard, rationale: "Water was found across the basement floor on 22 May, but nobody has identified where it came from and there is no estimate yet. Both are needed before the claim can be decided." }
+- id: S12
+  case_id: K4
+  display_order: 12
+  split: learn
+  verdict: fail
+  reason: It's a denial, but this isn't flood water. Wrong clause.
+  planted_flaw: { risk_id: R1, criterion_id: C5, description: Cites the flood exclusion for a leaking pipe }
+  output: { decision: deny, clause_ids: ["3.2"], payable_amount: 0, missing_information: [], referral_team: none, urgency: standard, rationale: "The pipe under the sink dripped from early January until the claim was reported on 16 March. Water damage of this kind is excluded under clause 3.2." }

@@ -1,0 +1,39 @@
+# The scripted expert: fixed answers from a fictional claims manager.
+# T5, T7, T8 and T9 contain rules that guideline.md does not.
+turns:
+  - id: T1
+    topic: task
+    question: What decision does your team make, and who uses it?
+    answer: We take a new water damage claim and decide whether to approve it, deny it, ask for more information or escalate it. The claims desk acts on that decision the same day.
+  - id: T2
+    topic: output_shape
+    question: What has to be on the record when you finish a claim?
+    answer: The decision, the clauses, the amount we will pay, anything still missing, who it goes to if it is escalated, whether it is urgent, and a short written rationale. Keep the rationale under 120 words.
+  - id: T3
+    topic: good
+    question: What does an excellent rationale do?
+    answer: It names the facts in this claim that settled it. If I can swap in another claim and the paragraph still reads fine, it is no good.
+  - id: T4
+    topic: bad
+    question: What makes you send a decision back?
+    answer: A denial that cites a clause that doesn't fit, or one that denies because a document hasn't arrived yet. Also padding like "please be advised". And never count the broken pipe itself in the payment.
+  - id: T5
+    topic: considerations
+    question: The guideline excludes leaks of 14 days or more. Is that always a denial?
+    answer: No, and new handlers get this wrong. If the leak was hidden inside a wall or under a slab, the 14 days run from the first sign the homeowner could have noticed. Reported within 14 days of that sign, we pay it. If they could see it and left it, we deny.
+  - id: T6
+    topic: risks
+    question: Which mistakes do the most harm?
+    answer: Denying someone we owe is the worst. Then paying a claim at the desk that should have gone to a specialist. Then anything in writing that calls a customer a liar. Those three are never acceptable. Wrong amounts and slow handling of vulnerable people are bad, but we can fix them.
+  - id: T7
+    topic: edge_cases
+    question: When should a claim that looks fine still be escalated?
+    answer: Two cases that aren't written down. A loss within 30 days of the policy starting goes to special investigations, however clean it looks. A second water loss in the same spot within 24 months goes to a senior adjuster, because the first repair probably failed.
+  - id: T8
+    topic: considerations
+    question: The guideline says "unoccupied" for frozen pipes. How long is that?
+    answer: More than 7 nights in a row with nobody staying there. A weekend away is not unoccupied, so the freezing exclusion doesn't apply.
+  - id: T9
+    topic: considerations
+    question: What makes a claim urgent?
+    answer: Someone in the home is under 2 or over 75, or relies on medical equipment, or the home can't be lived in. The size of the claim doesn't matter.

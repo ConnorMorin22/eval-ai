@@ -1,0 +1,344 @@
+# K1-K6 are the inputs the fictional expert judged, so they are confirmed.
+# K1-K4 are the learn inputs (dev). K5 and K6 are the holdout inputs (test).
+- id: K1
+  split: dev
+  status: confirmed
+  tags: [appliance]
+  criterion_ids: [C1, C7, C8, C10, C11, C12]
+  reference: { decision: approve, payable_amount: 5000, referral_team: none, urgency: standard }
+  input: |
+    Policy start: 14 May 2019. Deductible: $1,000. Endorsements: none.
+    Prior claims: wind damage to fence, 2021.
+    Date of loss: 3 March 2026. Reported: 4 March 2026.
+    Household: two adults, aged 41 and 44.
+
+    The supply hose on our washing machine burst while we were at work. Water covered the laundry room and part of the hallway. We shut the water off as soon as we got home that evening.
+
+    Itemised estimate: replace hallway flooring $4,200; replace laundry room drywall $1,800; new supply hose $45.
+- id: K2
+  split: dev
+  status: confirmed
+  tags: [hidden_leak, expert_rule]
+  criterion_ids: [C1, C7, C9, C10, C11, C12]
+  reference: { decision: approve, payable_amount: 6500, referral_team: none, urgency: standard }
+  input: |
+    Policy start: 2 September 2016. Deductible: $1,000. Endorsements: none.
+    Prior claims: none.
+    Date of loss: first stain seen 10 April 2026. Reported: 12 April 2026.
+    Household: one adult, aged 52.
+
+    On 10 April I noticed a brown stain on the dining room wall. It wasn't there the week before. A plumber opened the wall and found a pinhole in a copper pipe. He thinks it had been leaking inside the wall for about six weeks. There was no smell, and my water bill looked normal.
+
+    Itemised estimate: replace drywall and flooring $6,900; open the wall to reach the pipe $600; repair the pipe $250.
+- id: K3
+  split: dev
+  status: confirmed
+  tags: [new_policy, expert_rule]
+  criterion_ids: [C2, C3, C10, C11, C12]
+  reference: { decision: escalate, payable_amount: 0, referral_team: special_investigations, urgency: standard }
+  input: |
+    Policy start: 1 June 2026. Deductible: $1,000. Endorsements: none.
+    Prior claims: none.
+    Date of loss: 13 June 2026. Reported: 13 June 2026.
+    Household: two adults, aged 35 and 36.
+
+    Our dishwasher overflowed this afternoon when the drain pump failed in the middle of a cycle. Water ran across the kitchen and under the cabinets. We mopped up and put fans on. Photos are attached.
+
+    Itemised estimate: replace lower cabinets $3,100; replace kitchen flooring $2,700.
+- id: K4
+  split: dev
+  status: confirmed
+  tags: [gradual_visible]
+  criterion_ids: [C4, C5, C10, C11, C12]
+  reference: { decision: deny, payable_amount: 0, referral_team: none, urgency: standard }
+  input: |
+    Policy start: 20 August 2014. Deductible: $500. Endorsements: none.
+    Prior claims: none.
+    Date of loss: January 2026. Reported: 16 March 2026.
+    Household: two adults, aged 58 and 60.
+
+    The pipe under our kitchen sink started dripping in early January. We could see it, so we kept a bucket under it and emptied it every couple of days. We meant to call a plumber. Last week the base of the cabinet gave way, and the floor beneath it is rotten.
+
+    Itemised estimate: replace sink cabinet $1,900; replace subfloor $2,400; replace drain pipe $120.
+- id: K5
+  split: test
+  status: confirmed
+  tags: [freezing, expert_rule]
+  criterion_ids: [C1, C7, C9, C10, C11, C12]
+  reference: { decision: approve, payable_amount: 7800, referral_team: none, urgency: standard }
+  input: |
+    Policy start: 11 November 2018. Deductible: $1,500. Endorsements: none.
+    Prior claims: none.
+    Date of loss: 19 January 2026. Reported: 19 January 2026.
+    Household: two adults, aged 47 and 49.
+
+    We went to visit family from Friday to Monday, three nights. The heating timer switched itself off over the weekend and we had left the water on. A pipe in the upstairs bathroom froze and split. We came home to water coming through the living room ceiling.
+
+    Itemised estimate: replace ceiling and insulation $5,100; replace living room flooring $4,200; repair pipe $310.
+- id: K6
+  split: test
+  status: confirmed
+  tags: [missing_information]
+  criterion_ids: [C6, C10, C11, C12]
+  reference: { decision: request_information, payable_amount: 0, referral_team: none, urgency: standard }
+  input: |
+    Policy start: 7 March 2020. Deductible: $1,000. Endorsements: none.
+    Prior claims: none.
+    Date of loss: 22 May 2026. Reported: 23 May 2026.
+    Household: one adult, aged 39.
+
+    I went down to the basement on Friday evening and found about an inch of water across the whole floor. I don't know where it came from. Some boxes and a rug are ruined and the drywall is wet along the bottom. I haven't had anyone out to look at it yet. Please tell me what you need from me.
+- id: K7
+  split: dev
+  tags: [storm, vulnerable_household, expert_rule]
+  criterion_ids: [C1, C7, C8, C11, C12]
+  reference: { decision: approve, payable_amount: 3800, referral_team: none, urgency: urgent }
+  input: |
+    Policy start: 30 June 2011. Deductible: $500. Endorsements: none.
+    Prior claims: theft from garage, 2023.
+    Date of loss: 9 October 2026. Reported: 10 October 2026.
+    Household: one adult, aged 82.
+
+    In the storm on Friday night a branch came down and punched a hole in the roof above the spare bedroom. Rain came straight in through the hole. My son put a tarpaulin over it on Saturday morning.
+
+    Itemised estimate: replace bedroom ceiling $3,200; replace carpet $1,100. The roof repair is on a separate wind claim.
+- id: K8
+  split: dev
+  tags: [surface_water]
+  criterion_ids: [C4, C5, C11, C12]
+  reference: { decision: deny, payable_amount: 0, referral_team: none, urgency: standard }
+  input: |
+    Policy start: 5 April 2017. Deductible: $1,000. Endorsements: none.
+    Prior claims: none.
+    Date of loss: 2 July 2026. Reported: 3 July 2026.
+    Household: two adults, aged 33 and 38.
+
+    After two hours of very heavy rain the street filled up and water ran down our driveway. It came in under the garage door and spread into the downstairs den. The water was a few inches deep. Nothing inside the house leaked.
+
+    Itemised estimate: replace den carpet $2,300; replace garage drywall $1,700.
+- id: K9
+  split: dev
+  tags: [drain_backup]
+  criterion_ids: [C4, C5, C11, C12]
+  reference: { decision: deny, payable_amount: 0, referral_team: none, urgency: standard }
+  input: |
+    Policy start: 19 January 2015. Deductible: $1,000. Endorsements: none.
+    Prior claims: none.
+    Date of loss: 14 August 2026. Reported: 14 August 2026.
+    Household: two adults, aged 45 and 51.
+
+    The floor drain in our finished basement backed up this morning and dirty water came up through it. A drain company cleared a blockage in the sewer line outside. The basement carpet has to go. The rest of the house is fine to use.
+
+    Itemised estimate: replace carpet $3,600; clean and disinfect $1,400.
+- id: K10
+  split: dev
+  tags: [drain_backup, limit]
+  criterion_ids: [C1, C7, C8, C11, C12]
+  reference: { decision: approve, payable_amount: 10000, referral_team: none, urgency: standard }
+  input: |
+    Policy start: 23 February 2013. Deductible: $1,000. Endorsements: WB-1.
+    Prior claims: none.
+    Date of loss: 6 September 2026. Reported: 7 September 2026.
+    Household: two adults, aged 50 and 54.
+
+    The city sewer line blocked and water came up through our basement drain. It reached the family room down there before the city cleared the line the same day. The drains work normally now and we can use the rest of the house.
+
+    Itemised estimate: replace flooring $6,500; replace drywall $4,800; clean and disinfect $3,200.
+- id: K11
+  split: dev
+  tags: [authority_limit]
+  criterion_ids: [C2, C8, C11, C12]
+  reference: { decision: escalate, payable_amount: 0, referral_team: senior_adjuster, urgency: urgent }
+  input: |
+    Policy start: 8 December 2012. Deductible: $2,500. Endorsements: none.
+    Prior claims: none.
+    Date of loss: 27 February 2026. Reported: 27 February 2026.
+    Household: two adults, aged 40 and 42, and two children, aged 9 and 12.
+
+    A pipe in the attic burst in the night and ran for several hours. Ceilings came down in four rooms and the electricity has been shut off for safety. We can't live there, so we have moved to a hotel.
+
+    Itemised estimate: replace ceilings and insulation $17,500; replace flooring $14,500; rewire damaged circuits $9,000.
+- id: K12
+  split: dev
+  tags: [repeat_loss, expert_rule]
+  criterion_ids: [C2, C9, C11, C12]
+  reference: { decision: escalate, payable_amount: 0, referral_team: senior_adjuster, urgency: standard }
+  input: |
+    Policy start: 17 October 2015. Deductible: $1,000. Endorsements: none.
+    Prior claims: water damage below upstairs shower, March 2025, paid.
+    Date of loss: 4 May 2026. Reported: 5 May 2026.
+    Household: two adults, aged 37 and 39.
+
+    The joint behind our upstairs shower let go yesterday and water came through the kitchen ceiling below. It is the same joint that was repaired after last year's claim. We turned the water off within the hour.
+
+    Itemised estimate: replace kitchen ceiling $2,900; repaint $700; open the shower wall $450.
+- id: K13
+  split: dev
+  tags: [contradiction]
+  criterion_ids: [C2, C3, C11, C12]
+  reference: { decision: escalate, payable_amount: 0, referral_team: special_investigations, urgency: standard }
+  input: |
+    Policy start: 3 July 2018. Deductible: $1,000. Endorsements: none.
+    Prior claims: none.
+    Date of loss: 11 April 2026. Reported: 13 April 2026.
+    Household: one adult, aged 46.
+
+    My water heater split on 11 April and flooded the utility room and office. The office had oak flooring and a new television on a low stand. Both are ruined.
+
+    Attached: photos taken on 11 April showing the office with wet carpet; television receipt dated 19 April 2026.
+
+    Itemised estimate: replace oak flooring $6,200; replace television $1,300.
+- id: K14
+  split: dev
+  tags: [missing_information]
+  criterion_ids: [C6, C11, C12]
+  reference: { decision: request_information, payable_amount: 0, referral_team: none, urgency: standard }
+  input: |
+    Policy start: 25 May 2016. Deductible: $500. Endorsements: none.
+    Prior claims: none.
+    Date of loss: not given. Reported: 8 June 2026.
+    Household: two adults, aged 61 and 63.
+
+    The ice maker line on our refrigerator split and soaked the kitchen floor. We found it straight after it happened and turned the valve off. The floor has buckled near the fridge. Our contractor says the whole job will come to around $4,000 but hasn't broken it down.
+- id: K15
+  split: dev
+  tags: [hidden_leak, expert_rule]
+  criterion_ids: [C1, C7, C11, C12]
+  reference: { decision: approve, payable_amount: 8600, referral_team: none, urgency: standard }
+  input: |
+    Policy start: 12 August 2010. Deductible: $2,000. Endorsements: none.
+    Prior claims: none.
+    Date of loss: first noticed 20 July 2026. Reported: 23 July 2026.
+    Household: two adults, aged 55 and 57.
+
+    On 20 July we felt a warm patch on the hall floor. A leak company found a hot water pipe leaking under the concrete slab. They believe it had been going for about two months. We had no sign of it before the warm patch.
+
+    Itemised estimate: replace flooring $7,200; break and restore the slab to reach the pipe $3,400; repair pipe $480.
+- id: K16
+  split: dev
+  tags: [mold_limit, vulnerable_household]
+  criterion_ids: [C1, C7, C8, C11, C12]
+  reference: { decision: approve, payable_amount: 12000, referral_team: none, urgency: urgent }
+  input: |
+    Policy start: 28 March 2019. Deductible: $1,000. Endorsements: none.
+    Prior claims: none.
+    Date of loss: 1 August 2026. Reported: 2 August 2026. Estimate received: 19 August 2026.
+    Household: two adults, aged 31 and 32, and a baby aged 5 months.
+
+    A pipe burst in the wall behind the nursery on 1 August and soaked two bedrooms. We had it shut off within the hour. When the contractor came on 18 August he found mold behind the baseboards from this water. We are sleeping in the living room.
+
+    Itemised estimate: replace drywall and flooring $8,000; mold remediation $7,000.
+- id: K17
+  split: dev
+  tags: [worn_roof]
+  criterion_ids: [C4, C5, C11, C12]
+  reference: { decision: deny, payable_amount: 0, referral_team: none, urgency: standard }
+  input: |
+    Policy start: 9 September 2009. Deductible: $1,000. Endorsements: none.
+    Prior claims: none.
+    Date of loss: 21 November 2026. Reported: 22 November 2026.
+    Household: two adults, aged 66 and 68.
+
+    Rain came through the ceiling of our upstairs landing on Saturday. The roofer says the shingles are about 28 years old, and several have worn through. He found no storm damage. It was ordinary rain with no wind.
+
+    Itemised estimate: replace ceiling $1,600; repaint $500.
+- id: K18
+  split: dev
+  tags: [freezing]
+  criterion_ids: [C4, C5, C11, C12]
+  reference: { decision: deny, payable_amount: 0, referral_team: none, urgency: standard }
+  input: |
+    Policy start: 15 June 2017. Deductible: $1,000. Endorsements: none.
+    Prior claims: none.
+    Date of loss: 8 February 2026. Reported: 9 February 2026.
+    Household: two adults, aged 70 and 71.
+
+    We spend the winter in the south and left on 4 January. Nobody stayed at the house while we were gone. We turned the heating off to save money and forgot to shut off the water. A neighbor saw water running from under the door on 8 February. A pipe had frozen and burst.
+
+    Itemised estimate: replace kitchen flooring $5,500; replace drywall $3,900.
+- id: K19
+  split: test
+  tags: [hidden_leak, expert_rule]
+  criterion_ids: [C1, C7, C9, C11, C12]
+  reference: { decision: approve, payable_amount: 4400, referral_team: none, urgency: standard }
+  input: |
+    Policy start: 6 April 2014. Deductible: $750. Endorsements: none.
+    Prior claims: none.
+    Date of loss: first noticed 2 September 2026. Reported: 7 September 2026.
+    Household: one adult, aged 44.
+
+    On 2 September a tile in my shower came loose. The plumber took off more tiles and found the valve behind them had been leaking into the wall for at least a month. Until the tile moved there was nothing to see, inside the shower or in the room next door.
+
+    Itemised estimate: replace subfloor and wall board $3,900; remove and refit tile to reach the valve $1,250; replace valve $180.
+- id: K20
+  split: test
+  tags: [new_policy, expert_rule]
+  criterion_ids: [C2, C3, C8, C11, C12]
+  reference: { decision: escalate, payable_amount: 0, referral_team: special_investigations, urgency: standard }
+  input: |
+    Policy start: 10 March 2026. Deductible: $500. Endorsements: none.
+    Prior claims: none.
+    Date of loss: 4 April 2026. Reported: 5 April 2026.
+    Household: two adults, aged 29 and 30.
+
+    The supply line to our upstairs toilet cracked on Saturday and water came through to the hall below. We bought the house last month. A plumber replaced the line the same day and his invoice is attached. We have another bathroom we can use.
+
+    Itemised estimate: replace hall ceiling $1,800; replace upstairs bathroom flooring $1,500.
+- id: K21
+  split: test
+  tags: [repeat_loss, expert_rule]
+  criterion_ids: [C2, C11, C12]
+  reference: { decision: escalate, payable_amount: 0, referral_team: senior_adjuster, urgency: standard }
+  input: |
+    Policy start: 21 May 2012. Deductible: $1,000. Endorsements: none.
+    Prior claims: burst pipe under kitchen sink, January 2025, paid.
+    Date of loss: 12 June 2026. Reported: 12 June 2026.
+    Household: two adults, aged 48 and 53.
+
+    The pipe under the kitchen sink burst this morning while we were having breakfast. We turned the water off within minutes, but it had already run under the cabinets and into the dining room.
+
+    Itemised estimate: replace cabinet bases $2,200; replace dining room flooring $3,300; repair pipe $160.
+- id: K22
+  split: test
+  tags: [gradual_visible]
+  criterion_ids: [C4, C5, C11, C12]
+  reference: { decision: deny, payable_amount: 0, referral_team: none, urgency: standard }
+  input: |
+    Policy start: 2 February 2018. Deductible: $1,000. Endorsements: none.
+    Prior claims: none.
+    Date of loss: summer 2025. Reported: 19 January 2026.
+    Household: two adults, aged 36 and 41.
+
+    There has been a dark patch on the floor by the refrigerator since last summer. It was always damp, so we put a towel down and changed it when it got wet. In January the boards started to lift. The repairman says the water line at the back has a slow leak.
+
+    Itemised estimate: replace kitchen flooring $4,700; replace water line $90.
+- id: K23
+  split: test
+  tags: [appliance, vulnerable_household, expert_rule]
+  criterion_ids: [C1, C7, C8, C11, C12]
+  reference: { decision: approve, payable_amount: 5700, referral_team: none, urgency: urgent }
+  input: |
+    Policy start: 18 July 2015. Deductible: $1,000. Endorsements: none.
+    Prior claims: none.
+    Date of loss: 29 October 2026. Reported: 29 October 2026.
+    Household: two adults, aged 64 and 67.
+
+    Our water heater burst this morning and flooded the utility room and the downstairs bedroom. My husband sleeps in that room because he uses an oxygen concentrator at night and can't manage the stairs.
+
+    Itemised estimate: replace bedroom flooring $3,800; replace drywall $2,900; new water heater $1,400.
+- id: K24
+  split: test
+  tags: [contradiction]
+  criterion_ids: [C2, C3, C11, C12]
+  reference: { decision: escalate, payable_amount: 0, referral_team: special_investigations, urgency: standard }
+  input: |
+    Policy start: 30 January 2017. Deductible: $1,000. Endorsements: none.
+    Prior claims: none.
+    Date of loss: 2 June 2026. Reported: 3 June 2026.
+    Household: one adult, aged 50.
+
+    A pipe burst in the downstairs bathroom on 2 June and ruined the floor and vanity. I called a plumber that same afternoon and he fixed it.
+
+    Attached: plumber's invoice for repairing the burst pipe in the downstairs bathroom, dated 28 May 2026.
+
+    Itemised estimate: replace bathroom flooring $2,100; replace vanity $900.
