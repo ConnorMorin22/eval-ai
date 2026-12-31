@@ -2,7 +2,7 @@
 
 Eval AI interviews a domain expert about what good work looks like, then gives a forward-deployed engineering (FDE) team a starter agent and the evals to measure it.
 
-> **Status:** design stage. The [spec](SPEC.md) is written and nothing is built yet. This README describes the planned product.
+> **Status:** slice 1 of 8 is built. You can create a hand-written claims example, export it and run it. The interview, judging and generation steps described below are planned. See the [spec](SPEC.md).
 
 ## Why
 
@@ -22,17 +22,58 @@ The expert's part is designed to take about 30 minutes.
 
 - **A starter agent:** a prompt, the policy text and model settings, ready to run
 - **An eval suite:** 24 test cases with graders, where failing a critical risk blocks a pass
-- **A benchmark:** the agent compared with a typical chat prompt to the same model, with and without the documents attached
+- **A benchmark (planned):** the agent compared with a typical chat prompt to the same model, with and without the documents attached
 - **An agent brief:** the task, rules, risks and escalation cases in plain language
 
-Planned commands in the exported kit:
+Commands in the exported kit:
 
 ```bash
-python -m evalkit run       # test the starter agent
-python -m evalkit compare   # benchmark it against a typical chat
+python -m evalkit run         # test the starter agent
+python -m evalkit calibrate   # check the graders against the expert's verdicts
+python -m evalkit compare     # planned: benchmark it against a typical chat
 ```
 
-## Planned stack
+## Run it locally
+
+You need Docker, [uv](https://docs.astral.sh/uv/) and Node 24.
+
+```bash
+docker compose up -d --wait
+uv sync
+uv run alembic upgrade head
+uv run uvicorn api.main:app --port 8000
+```
+
+In a second terminal:
+
+```bash
+cd web
+npm install
+npm run dev
+```
+
+Open http://localhost:3000. The app makes no model calls yet. Only the exported kit and the live tests do.
+
+### Tests
+
+```bash
+docker compose exec db createdb -U evalai evalai_test   # once
+uv run pytest
+uv run pytest --live tests/live   # calls the Claude API and costs money
+```
+
+Live tests need `ANTHROPIC_API_KEY` in `.env` (copy `.env.example`) or an `ant auth login` sign-in.
+
+### Where things are
+
+| Folder | Contents |
+|---|---|
+| `evalkit/` | Graders, scoring and the runner. Copied into every export |
+| `api/` | FastAPI app, database and export |
+| `web/` | Next.js app |
+| `fixtures/claims/` | The fictional claims example: guideline, expert answers, criteria, cases and labelled samples |
+
+## Stack
 
 | Part | Technology |
 |---|---|
