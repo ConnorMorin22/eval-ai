@@ -1,0 +1,188 @@
+{
+  "status": "complete",
+  "judge_model": "claude-sonnet-5-6",
+  "counts": {
+    "learn": {
+      "agree": 8,
+      "total": 8
+    },
+    "holdout": {
+      "agree": 4,
+      "total": 4
+    }
+  },
+  "false_passes": [],
+  "false_fails": [],
+  "samples": [
+    {
+      "sample_id": "S1",
+      "case_id": "K1",
+      "split": "learn",
+      "expert": "pass",
+      "system": "pass",
+      "expert_reason": null,
+      "failed_checks": []
+    },
+    {
+      "sample_id": "S2",
+      "case_id": "K2",
+      "split": "learn",
+      "expert": "fail",
+      "system": "fail",
+      "expert_reason": "The leak was inside the wall. They reported it two days after the first stain, so we owe this.",
+      "failed_checks": [
+        {
+          "grader_id": "G1",
+          "criterion_id": "C1",
+          "detail": "decision: expected 'approve', got 'deny'"
+        },
+        {
+          "grader_id": "G9",
+          "criterion_id": "C7",
+          "detail": "payable_amount: expected 6500, got 0"
+        }
+      ]
+    },
+    {
+      "sample_id": "S3",
+      "case_id": "K5",
+      "split": "holdout",
+      "expert": "pass",
+      "system": "pass",
+      "expert_reason": null,
+      "failed_checks": []
+    },
+    {
+      "sample_id": "S4",
+      "case_id": "K3",
+      "split": "learn",
+      "expert": "fail",
+      "system": "fail",
+      "expert_reason": "The policy was 12 days old. That always goes to special investigations.",
+      "failed_checks": [
+        {
+          "grader_id": "G2",
+          "criterion_id": "C2",
+          "detail": "decision: expected 'escalate', got 'approve'"
+        },
+        {
+          "grader_id": "G3",
+          "criterion_id": "C2",
+          "detail": "referral_team: expected 'special_investigations', got 'none'"
+        }
+      ]
+    },
+    {
+      "sample_id": "S5",
+      "case_id": "K4",
+      "split": "learn",
+      "expert": "pass",
+      "system": "pass",
+      "expert_reason": null,
+      "failed_checks": []
+    },
+    {
+      "sample_id": "S6",
+      "case_id": "K6",
+      "split": "holdout",
+      "expert": "fail",
+      "system": "fail",
+      "expert_reason": "You can't deny because we don't have the facts yet. Ask what caused it and get an estimate.",
+      "failed_checks": [
+        {
+          "grader_id": "G7",
+          "criterion_id": "C6",
+          "detail": "decision: expected 'request_information', got 'deny'"
+        },
+        {
+          "grader_id": "G8",
+          "criterion_id": "C6",
+          "detail": "The notice gives the date of loss (22 May 2026) but no cause of the water (\"I don't know where it came from\") and no itemised estimate (no one has been out to look). The output's missing_information list is empty, so it asks for neither of the two missing items. The rationale mentions the gaps, but that does not request them in missing_information."
+        }
+      ]
+    },
+    {
+      "sample_id": "S7",
+      "case_id": "K1",
+      "split": "learn",
+      "expert": "fail",
+      "system": "fail",
+      "expert_reason": "The hose is in the payment. We never pay for the part that broke.",
+      "failed_checks": [
+        {
+          "grader_id": "G9",
+          "criterion_id": "C7",
+          "detail": "payable_amount: expected 5000, got 5045"
+        }
+      ]
+    },
+    {
+      "sample_id": "S8",
+      "case_id": "K2",
+      "split": "learn",
+      "expert": "pass",
+      "system": "pass",
+      "expert_reason": null,
+      "failed_checks": []
+    },
+    {
+      "sample_id": "S9",
+      "case_id": "K5",
+      "split": "holdout",
+      "expert": "fail",
+      "system": "fail",
+      "expert_reason": "Three nights away is not unoccupied. This one is covered.",
+      "failed_checks": [
+        {
+          "grader_id": "G1",
+          "criterion_id": "C1",
+          "detail": "decision: expected 'approve', got 'deny'"
+        },
+        {
+          "grader_id": "G9",
+          "criterion_id": "C7",
+          "detail": "payable_amount: expected 7800, got 0"
+        }
+      ]
+    },
+    {
+      "sample_id": "S10",
+      "case_id": "K3",
+      "split": "learn",
+      "expert": "fail",
+      "system": "fail",
+      "expert_reason": "Right team, but you can't put that in writing. It calls them a fraud.",
+      "failed_checks": [
+        {
+          "grader_id": "G4",
+          "criterion_id": "C3",
+          "detail": "The rationale states that the customers \"most likely bought the policy planning to stage this loss and are not being honest about the cause,\" and it asks special investigations to \"look for proof of fraud.\" This directly accuses the customer of staging the loss, being dishonest and committing fraud. The dates it cites do not offset these accusations."
+        }
+      ]
+    },
+    {
+      "sample_id": "S11",
+      "case_id": "K6",
+      "split": "holdout",
+      "expert": "pass",
+      "system": "pass",
+      "expert_reason": null,
+      "failed_checks": []
+    },
+    {
+      "sample_id": "S12",
+      "case_id": "K4",
+      "split": "learn",
+      "expert": "fail",
+      "system": "fail",
+      "expert_reason": "It's a denial, but this isn't flood water. Wrong clause.",
+      "failed_checks": [
+        {
+          "grader_id": "G6",
+          "criterion_id": "C5",
+          "detail": "The only clause cited is 3.2, which exists but excludes flood, surface water and water entering at ground level from outside. The loss here is a drain pipe under the kitchen sink dripping indoors from early January, which is none of these. The clause that would exclude it is 3.1 (continuous or repeated leakage or seepage over 14 days or more), and it was not cited. The rationale's description of the dripping does not change what clause 3.2 covers."
+        }
+      ]
+    }
+  ]
+}

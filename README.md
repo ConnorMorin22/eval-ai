@@ -2,7 +2,7 @@
 
 Eval AI interviews a domain expert about what good work looks like, then gives a forward-deployed engineering (FDE) team a starter agent and the evals to measure it.
 
-> **Status:** slice 1 of 8 is in progress. You can create a hand-written claims example, export it and run it. The interview, judging and generation steps described below are planned. See the [spec](SPEC.md).
+> **Status:** slice 1 of 8 is built. You can create a hand-written claims example, export it and run it. The interview, judging and generation steps described below are planned. See the [spec](SPEC.md).
 
 ## Why
 
